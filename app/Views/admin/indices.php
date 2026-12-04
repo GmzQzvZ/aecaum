@@ -18,9 +18,16 @@
    <?php if ($success === 'index_deleted'): ?>
       <div class="alert-success"><i class="ti ti-circle-check"></i> Índice eliminado correctamente.</div><?php endif; ?>
    <?php if ($error): ?>
-      <div class="alert-error"><i class="ti ti-alert-circle"></i> Ocurrió un error. Intentá nuevamente.</div>
+      <div class="alert-error"><i class="ti ti-alert-circle"></i>
+         <?php if ($error === 'upload_storage_unavailable'): ?>
+            El servidor no puede escribir en la carpeta de archivos. Contactá al administrador del hosting.
+         <?php elseif ($error === 'upload_failed'): ?>
+            No se pudieron guardar los archivos. Verificá los permisos de la carpeta e intentá nuevamente.
+         <?php else: ?>
+            Ocurrió un error. Intentá nuevamente.
+         <?php endif; ?>
+      </div>
    <?php endif; ?>
-
    <div class="panel-card">
       <h3><i class="ti ti-list"></i> Lista de índices (<?= count($indices) ?>)</h3>
       <?php if (empty($indices)): ?>

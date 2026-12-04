@@ -356,46 +356,70 @@ class AdminController extends BaseController {
 
             if ($action === 'create_index') {
                 $uploadDir = ROOT_PATH . '/uploads/indices/';
-                if (!is_dir($uploadDir)) mkdir($uploadDir, 0755, true);
+                if (!is_dir($uploadDir) && !mkdir($uploadDir, 0755, true) && !is_dir($uploadDir)) {
+                    error_log('No se pudo crear el directorio de carga de índices: ' . $uploadDir);
+                    $this->redirect('admin/indices?error=upload_storage_unavailable');
+                    return;
+                }
+                if (!is_writable($uploadDir)) {
+                    error_log('El directorio de carga de índices no permite escritura: ' . $uploadDir);
+                    $this->redirect('admin/indices?error=upload_storage_unavailable');
+                    return;
+                }
 
                 $imagePath = '';
                 if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
-                    $filename = time() . '_1_' . basename($_FILES['image']['name']);
-                    if (move_uploaded_file($_FILES['image']['tmp_name'], $uploadDir . $filename)) {
-                        $imagePath = 'uploads/indices/' . $filename;
+                    $filename = time() . '_1_' . bin2hex(random_bytes(6)) . '_' . basename($_FILES['image']['name']);
+                    if (!move_uploaded_file($_FILES['image']['tmp_name'], $uploadDir . $filename)) {
+                        error_log('No se pudo guardar el archivo de índice (image) en: ' . $uploadDir);
+                        $this->redirect('admin/indices?error=upload_failed');
+                        return;
                     }
+                    $imagePath = 'uploads/indices/' . $filename;
                 }
 
                 $image2Path = null;
                 if (isset($_FILES['image2']) && $_FILES['image2']['error'] === UPLOAD_ERR_OK) {
-                    $filename = time() . '_2_' . basename($_FILES['image2']['name']);
-                    if (move_uploaded_file($_FILES['image2']['tmp_name'], $uploadDir . $filename)) {
-                        $image2Path = 'uploads/indices/' . $filename;
+                    $filename = time() . '_2_' . bin2hex(random_bytes(6)) . '_' . basename($_FILES['image2']['name']);
+                    if (!move_uploaded_file($_FILES['image2']['tmp_name'], $uploadDir . $filename)) {
+                        error_log('No se pudo guardar el archivo de índice (image2) en: ' . $uploadDir);
+                        $this->redirect('admin/indices?error=upload_failed');
+                        return;
                     }
+                    $image2Path = 'uploads/indices/' . $filename;
                 }
 
                 $image3Path = null;
                 if (isset($_FILES['image3']) && $_FILES['image3']['error'] === UPLOAD_ERR_OK) {
-                    $filename = time() . '_3_' . basename($_FILES['image3']['name']);
-                    if (move_uploaded_file($_FILES['image3']['tmp_name'], $uploadDir . $filename)) {
-                        $image3Path = 'uploads/indices/' . $filename;
+                    $filename = time() . '_3_' . bin2hex(random_bytes(6)) . '_' . basename($_FILES['image3']['name']);
+                    if (!move_uploaded_file($_FILES['image3']['tmp_name'], $uploadDir . $filename)) {
+                        error_log('No se pudo guardar el archivo de índice (image3) en: ' . $uploadDir);
+                        $this->redirect('admin/indices?error=upload_failed');
+                        return;
                     }
+                    $image3Path = 'uploads/indices/' . $filename;
                 }
 
                 $informePath = '';
                 if (isset($_FILES['informe']) && $_FILES['informe']['error'] === UPLOAD_ERR_OK) {
-                    $filename = time() . '_pdf_' . basename($_FILES['informe']['name']);
-                    if (move_uploaded_file($_FILES['informe']['tmp_name'], $uploadDir . $filename)) {
-                        $informePath = 'uploads/indices/' . $filename;
+                    $filename = time() . '_pdf_' . bin2hex(random_bytes(6)) . '_' . basename($_FILES['informe']['name']);
+                    if (!move_uploaded_file($_FILES['informe']['tmp_name'], $uploadDir . $filename)) {
+                        error_log('No se pudo guardar el archivo de índice (informe) en: ' . $uploadDir);
+                        $this->redirect('admin/indices?error=upload_failed');
+                        return;
                     }
+                    $informePath = 'uploads/indices/' . $filename;
                 }
 
                 $informeMensualPath = '';
                 if (isset($_FILES['informe_mensual']) && $_FILES['informe_mensual']['error'] === UPLOAD_ERR_OK) {
-                    $filename = time() . '_mensual_' . basename($_FILES['informe_mensual']['name']);
-                    if (move_uploaded_file($_FILES['informe_mensual']['tmp_name'], $uploadDir . $filename)) {
-                        $informeMensualPath = 'uploads/indices/' . $filename;
+                    $filename = time() . '_mensual_' . bin2hex(random_bytes(6)) . '_' . basename($_FILES['informe_mensual']['name']);
+                    if (!move_uploaded_file($_FILES['informe_mensual']['tmp_name'], $uploadDir . $filename)) {
+                        error_log('No se pudo guardar el archivo de índice (informe_mensual) en: ' . $uploadDir);
+                        $this->redirect('admin/indices?error=upload_failed');
+                        return;
                     }
+                    $informeMensualPath = 'uploads/indices/' . $filename;
                 }
 
                 if ($imagePath && $informePath && $informeMensualPath) { // Ambos marcados como required en HTML
