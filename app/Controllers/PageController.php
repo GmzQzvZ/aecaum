@@ -172,7 +172,7 @@ class PageController extends BaseController {
                                         </div>
                                     </div>
                                     <div style='background: #0a3a78; padding: 20px; text-align: center;'>
-                                        <p style='color: #ffffff; margin: 0; font-size: 12px; opacity: 0.8;'>© 2026 AECAUM. Todos los derechos reservados.</p>
+                                        <p style='color: #ffffff; margin: 0; font-size: 12px; opacity: 0.8;'>© 2026 AECA Última Milla. Todos los derechos reservados.</p>
                                     </div>
                                 </div>
                             ";

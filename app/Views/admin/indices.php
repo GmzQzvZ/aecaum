@@ -159,12 +159,12 @@ document.querySelectorAll('[data-edit-index]').forEach(function (button) {
             </div>
          </div>
          <div class="form-group">
-            <label>Informe Completo (PDF) *</label>
-            <input type="file" name="informe" required accept="application/pdf">
-         </div>
-         <div class="form-group">
             <label>Informe Mensual (PDF) *</label>
             <input type="file" name="informe_mensual" required accept="application/pdf">
+         </div>
+         <div class="form-group">
+            <label>Informe Completo (PDF) *</label>
+            <input type="file" name="informe" required accept="application/pdf">
          </div>
          <div style="display:flex;gap:12px;margin-top:8px;">
             <button type="submit" class="btn-primary-sm"><i class="ti ti-check"></i> Crear índice</button>
