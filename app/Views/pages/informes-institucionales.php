@@ -49,7 +49,7 @@
                   <p><strong>Diagnóstico del Mercado:</strong> Evolución histórica y real de los volúmenes de envíos, con foco en el crecimiento del e-commerce y la paquetería.</p>
                   <p><strong>Transformación Normativa:</strong> Análisis crítico sobre cómo las nuevas regulaciones impactan en la libre competencia y en la formalidad del sector.</p>
                   <p><strong>Radiografía de los Operadores:</strong> Información detallada sobre el dinamismo del Registro Nacional de Prestadores y el mapa de competencia actual.</p>
-                  <p><strong>Gestión y Eficiencia:</strong> Indicadores clave (KPIs) sobre ausentismo, cobranza y dotación laboral en las empresas socias de AECAUM. </p>
+                  <p><strong>Gestión y Eficiencia:</strong> Indicadores clave (KPIs) sobre ausentismo, cobranza y dotación laboral en las empresas socias de AECA Última Milla. </p>
                   <p><strong>Análisis de Costos:</strong>Seguimiento detallado de nuestros Índices de Mayores Costos (IMC), desglosando qué presiones afectan la rentabilidad y dónde están las oportunidades de optimización.</p>
                </div>
             </div>

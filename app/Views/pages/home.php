@@ -69,7 +69,7 @@
                             <div class="row">
                                 <div class="col-xl-6 col-lg-6">
                                     <div class="tv-slider-content z-index-1">
-                                        <span class="tv-slider-subtitle">ASOCIATE A AECAUM</span>
+                                        <span class="tv-slider-subtitle">ASOCIATE A AECA Última Milla</span>
                                         <h1 class="tv-slider-title p-relative">Sumate a la red que mueve al país.</h1>
                                         <div class="tv-slider-text pb-20">
                                             <p>Impulsá el crecimiento de tu empresa con el respaldo institucional y
@@ -105,15 +105,13 @@
                 <div class="col-xl-6 col-lg-6 pr-40 wow itfadeUp" data-wow-duration=".9s" data-wow-delay=".3s">
                     <div class="tv-section-title-box">
                         <span class="tv-section-subtitle tv-spltv-text tv-spltv-in-right">Acerca
-                            de AECAUM</span>
+                            de AECA Última Milla</span>
                         <h2 class="tv-section-title pb-20 tv-spltv-text tv-spltv-in-right"
                             style="font-size:42px; font-weight:800; color:#0b3d91; line-height:1.2;">La institucion que
                             respalda y potencia la última milla.</h2>
                         <p class="tv-section"
                             style="font-size:16px; color:#6b7280; margin-bottom:15px; line-height:1.6;">
-                            <strong>AECAUM</strong> es la Asociación de Empresas de Correo de Argentina Última Milla, la
-                            entidad que representa institucionalmente al sector de los correos privados especializados
-                            en la última milla nacional e internacional.
+                            <strong>AECA Última Milla</strong> es la Asociación de Empresas de Correo de Argentina Última Milla, la entidad que representa institucionalmente al sector de los correos privados especializados en la última milla nacional e internacional.
                         </p>
                         <p class="tv-section"
                             style="font-size:16px; color:#6b7280; margin-bottom:35px; line-height:1.6;">
@@ -175,7 +173,7 @@
                     <div class="tv-about-images-group">
                         <img loading="lazy" src="assets/img/about/hero1.jpg" alt="Reunión Directiva"
                             class="about-img-main">
-                        <img loading="lazy" src="assets/img/about/hero2.jpg" alt="Presentación AECAUM"
+                        <img loading="lazy" src="assets/img/about/hero2.jpg" alt="Presentación AECA Última Milla"
                             class="about-img-left">
                         <img loading="lazy" src="assets/img/about/hero3.jpg" alt="Reunión AECAUM"
                             class="about-img-right">

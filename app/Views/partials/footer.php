@@ -111,7 +111,7 @@
 
                 <!-- Bottom copyright -->
                 <div class="aecaum-footer-bottom">
-                    <p>© 2026 AECAUM. Todos los derechos reservados.</p>
+                    <p>© 2026 AECA Última Milla. Todos los derechos reservados.</p>
                 </div>
             </div>
         </div>

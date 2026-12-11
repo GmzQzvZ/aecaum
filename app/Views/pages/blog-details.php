@@ -33,7 +33,7 @@
       <div class="text-center">
          <img loading="lazy" src="assets/img/icon/DIPLOMATURA.png" alt="diplomatura" style="width: 60%; height: auto;">
          <h1 class="text-center py-3" style="color:#072868; font-weight:900; font-size:44px;">Programa de
-            Capacitación Académica <br> AECAUM - UNDelta</h1>
+            Capacitación Académica <br> AECA Última Milla - UNDelta</h1>
          <p style="color:#6d8089; font-size:16px;">Potenciamos el ecosistema logístico. Una propuesta
             educativa orientada a líderes y<br>
             profesionales para enfrentar los nuevos desafíos del mercado, optimizar recursos y<br>

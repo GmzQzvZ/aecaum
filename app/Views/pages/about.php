@@ -96,7 +96,7 @@
                   encuentran las condiciones para crecer. Entendemos la regulación como
                   una herramienta de desarrollo: protege a los usuarios, promueve la
                   <strong>competencia leal</strong> y combate el trabajo informal. Las empresas de
-                  AECAUM responden a ese desafío con <strong>inversión en infraestructura,
+                  AECA Última Milla responden a ese desafío con <strong>inversión en infraestructura,
                      automatización e inteligencia artificial</strong>, desarrollando capacidades
                   operativas a la altura de los estándares logísticos más exigentes del
                   mundo. Trabajamos para crear una industria comprometida con la calidad
