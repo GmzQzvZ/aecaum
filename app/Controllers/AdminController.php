@@ -670,68 +670,79 @@ class AdminController extends BaseController {
                     $this->redirect('admin/paritarias?error=invalid_data');
                     return;
                 }
-                $filesToUpload = ['document' => $_FILES['document'] ?? null];
-                if ($category === 'acuerdos_paritarios') {
-                    $homologacion = $_FILES['homologacion'] ?? null;
-                    if (!$homologacion || (int) ($homologacion['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
-                        $this->redirect('admin/paritarias?error=homologacion_required');
-                        return;
-                    }
-                    $filesToUpload['homologacion'] = $homologacion;
-                }
-                foreach ($filesToUpload as $uploadedFile) {
-                    if (!$uploadedFile || (int) ($uploadedFile['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
-                        $this->redirect('admin/paritarias?error=upload_failed');
-                        return;
-                    }
-                    $tmp = (string) ($uploadedFile['tmp_name'] ?? '');
-                    $mime = is_uploaded_file($tmp) ? (new finfo(FILEINFO_MIME_TYPE))->file($tmp) : false;
-                    if ($mime !== 'application/pdf') {
-                        $this->redirect('admin/paritarias?error=invalid_file');
-                        return;
-                    }
-                }
-
-                $uploadDir = ROOT_PATH . '/uploads/paritarias/';
-                if (!is_dir($uploadDir) && !mkdir($uploadDir, 0755, true) && !is_dir($uploadDir)) {
-                    error_log('Paritaria upload failed: could not create uploads/paritarias.');
+                $document = $_FILES['document'] ?? null;
+                if (!$document || (int) ($document['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
                     $this->redirect('admin/paritarias?error=upload_failed');
                     return;
                 }
-                $uploadedPaths = [];
-                foreach ($filesToUpload as $field => $uploadedFile) {
-                    $filename = bin2hex(random_bytes(16)) . '.pdf';
-                    $filePath = 'uploads/paritarias/' . $filename;
-                    if (!move_uploaded_file((string) $uploadedFile['tmp_name'], $uploadDir . $filename)) {
-                        foreach ($uploadedPaths as $path) {
-                            if (is_file(ROOT_PATH . '/' . $path) && !unlink(ROOT_PATH . '/' . $path)) {
-                                error_log('Paritaria upload cleanup failed: could not remove ' . $path);
-                            }
-                        }
-                        error_log('Paritaria upload failed: could not move the uploaded PDF.');
-                        $this->redirect('admin/paritarias?error=upload_failed');
-                        return;
-                    }
-                    $uploadedPaths[$field] = $filePath;
+                $upload = $this->storeParitariaUpload($document);
+                if ($upload['error'] !== '') {
+                    $this->redirect('admin/paritarias?error=' . $upload['error']);
+                    return;
                 }
 
                 if (!\Paritaria::create([
                     'title' => $title,
                     'year' => $year,
                     'category' => $category,
-                    'document_path' => $uploadedPaths['document'],
-                    'homologacion_path' => $uploadedPaths['homologacion'] ?? null,
+                    'document_path' => $upload['path'],
+                    'homologacion_path' => null,
                 ])) {
-                    foreach ($uploadedPaths as $path) {
-                        if (is_file(ROOT_PATH . '/' . $path) && !unlink(ROOT_PATH . '/' . $path)) {
-                            error_log('Paritaria save cleanup failed: could not remove ' . $path);
-                        }
-                    }
+                    $this->removeParitariaFile($upload['path'], 'save');
                     error_log('Paritaria create failed: ' . ($GLOBALS['conn']->error ?? 'unknown database error'));
                     $this->redirect('admin/paritarias?error=save_failed');
                     return;
                 }
                 $this->redirect('admin/paritarias?success=paritaria_created');
+                return;
+            }
+
+            if ($action === 'update_paritaria') {
+                $id = (int) ($_POST['paritaria_id'] ?? 0);
+                $existing = $id > 0 ? \Paritaria::find($id) : null;
+                $title = trim((string) ($_POST['title'] ?? ''));
+                $year = filter_var($_POST['year'] ?? null, FILTER_VALIDATE_INT);
+                $category = (string) ($_POST['category'] ?? '');
+                $categories = ['planillas_salariales', 'acuerdos_paritarios'];
+
+                if (!$existing || $title === '' || $year === false || $year < 1900 || $year > 9999 || !in_array($category, $categories, true)) {
+                    $this->redirect('admin/paritarias?error=invalid_data');
+                    return;
+                }
+
+                $uploadedPaths = [];
+                foreach (['document', 'homologacion'] as $field) {
+                    $uploadedFile = $_FILES[$field] ?? null;
+                    if (!$uploadedFile || (int) ($uploadedFile['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) continue;
+                    $upload = $this->storeParitariaUpload($uploadedFile);
+                    if ($upload['error'] !== '') {
+                        foreach ($uploadedPaths as $path) $this->removeParitariaFile($path, 'upload');
+                        $this->redirect('admin/paritarias?error=' . $upload['error']);
+                        return;
+                    }
+                    $uploadedPaths[$field] = $upload['path'];
+                }
+
+                $updateData = [
+                    'title' => $title,
+                    'year' => $year,
+                    'category' => $category,
+                    'document_path' => $uploadedPaths['document'] ?? $existing['document_path'],
+                    'homologacion_path' => $uploadedPaths['homologacion'] ?? $existing['homologacion_path'],
+                ];
+                if (!\Paritaria::update($id, $updateData)) {
+                    foreach ($uploadedPaths as $path) $this->removeParitariaFile($path, 'save');
+                    error_log('Paritaria update failed: ' . ($GLOBALS['conn']->error ?? 'unknown database error'));
+                    $this->redirect('admin/paritarias?error=save_failed');
+                    return;
+                }
+
+                foreach (['document' => 'document_path', 'homologacion' => 'homologacion_path'] as $field => $pathField) {
+                    if (isset($uploadedPaths[$field]) && $uploadedPaths[$field] !== $existing[$pathField]) {
+                        $this->removeParitariaFile($existing[$pathField], 'update');
+                    }
+                }
+                $this->redirect('admin/paritarias?success=paritaria_updated');
                 return;
             }
 
@@ -761,6 +772,38 @@ class AdminController extends BaseController {
             'success' => $this->query('success'),
             'error' => $this->query('error'),
         ], 'panel');
+    }
+
+    private function storeParitariaUpload(array $uploadedFile): array {
+        if ((int) ($uploadedFile['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+            return ['path' => '', 'error' => 'upload_failed'];
+        }
+        $tmp = (string) ($uploadedFile['tmp_name'] ?? '');
+        $mime = is_uploaded_file($tmp) ? (new finfo(FILEINFO_MIME_TYPE))->file($tmp) : false;
+        if ($mime !== 'application/pdf') {
+            return ['path' => '', 'error' => 'invalid_file'];
+        }
+
+        $uploadDir = ROOT_PATH . '/uploads/paritarias/';
+        if (!is_dir($uploadDir) && !mkdir($uploadDir, 0755, true) && !is_dir($uploadDir)) {
+            error_log('Paritaria upload failed: could not create uploads/paritarias.');
+            return ['path' => '', 'error' => 'upload_failed'];
+        }
+        $filename = bin2hex(random_bytes(16)) . '.pdf';
+        $filePath = 'uploads/paritarias/' . $filename;
+        if (!move_uploaded_file($tmp, $uploadDir . $filename)) {
+            error_log('Paritaria upload failed: could not move the uploaded PDF.');
+            return ['path' => '', 'error' => 'upload_failed'];
+        }
+        return ['path' => $filePath, 'error' => ''];
+    }
+
+    private function removeParitariaFile(?string $path, string $context): void {
+        if (!$path) return;
+        $filePath = ROOT_PATH . '/' . $path;
+        if (is_file($filePath) && !unlink($filePath)) {
+            error_log('Paritaria ' . $context . ': could not remove ' . $filePath);
+        }
     }
 
     /** Gestión de mensajes de contacto */
