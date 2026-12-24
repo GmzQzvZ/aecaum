@@ -48,6 +48,25 @@ class Paritaria {
         return $document ?: null;
     }
 
+    public static function update(int $id, array $data): bool {
+        global $conn;
+        $stmt = $conn->prepare('UPDATE paritarias SET title = ?, document_path = ?, year = ?, category = ?, homologacion_path = ? WHERE id = ?');
+        if (!$stmt) {
+            error_log('Paritaria update prepare failed: ' . $conn->error);
+            return false;
+        }
+        $title = $data['title'];
+        $documentPath = $data['document_path'];
+        $year = $data['year'];
+        $category = $data['category'];
+        $homologacionPath = $data['homologacion_path'] ?? null;
+        $stmt->bind_param('ssissi', $title, $documentPath, $year, $category, $homologacionPath, $id);
+        $updated = $stmt->execute();
+        if (!$updated) error_log('Paritaria update failed: ' . $stmt->error);
+        $stmt->close();
+        return $updated;
+    }
+
     public static function delete(int $id): bool {
         global $conn;
         $stmt = $conn->prepare('DELETE FROM paritarias WHERE id = ?');
