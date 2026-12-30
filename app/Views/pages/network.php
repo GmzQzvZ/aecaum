@@ -106,8 +106,8 @@
                            soluciones innovadoras. En nuestra
                            continua integración de tecnología en los
                            procesos logísticos.</p>
-                        <a class="network-link" href="https://personas.andreani.com/"
-                           target="_blank">https://personas.andreani.com/</a>
+                        <a class="network-link" href="https://www.andreani.com/"
+                           target="_blank">https://www.andreani.com/</a>
                      </div>
                   </div>
                   <div class="swiper-slide">
@@ -132,8 +132,8 @@
                            (entregas en el día) y Next Day (entregas
                            al día siguiente) con mercadería
                            asegurada.</p>
-                        <a class="network-link" href="https://ocasa.com/logistica-general/es/"
-                           target="_blank">https://ocasa.com/logistica-general/es/</a>
+                        <a class="network-link" href=" https://correodropshipping.com.ar/"
+                           target="_blank"> https://correodropshipping.com.ar/</a>
                      </div>
                   </div>
                   <!-- 3 -->
@@ -193,8 +193,8 @@
                         <img loading="lazy" class="logo-image" src="assets/img/logo/Logos-49.png" alt="Logo Ema">
                         <p>Brindamos servicios especializados a empresas prestadoras de servicios
                            públicos de electricidad, gas y agua, con soluciones a medida.</p>
-                        <a class="network-link" href="https://www.skynde.com/nosotros"
-                           target="_blank">https://www.skynde.com/nosotros</a>
+                        <a class="network-link" href=" https://www.emaservicios.com.ar/"
+                           target="_blank"> https://www.emaservicios.com.ar/</a>
                      </div>
                   </div>
                   <div class="swiper-slide">
@@ -217,7 +217,7 @@
                         <p>Somos una empresa de logística y distribución. Brindamos un servicio integral
                            que brinda soluciones a los problemas de envíos en tiempo y forma.</p>
                         <a class="network-link" href="https://nygtransporte.com.ar/"
-                           target="_blank">https://servemar.com.ar/</a>
+                           target="_blank">https://nygtransporte.com.ar/</a>
                      </div>
                   </div>
                   <div class="swiper-slide">
